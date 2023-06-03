@@ -1,0 +1,8 @@
+adb push net.schmidtie.PresentationRecording.apk /sdcard/
+adb shell
+	su
+	mount -o rw,remount /system
+	mv /sdcard/net.schmidtie.PresentationRecording.apk /system/priv-app/
+	chmod 644 /system/priv-app/net.schmidtie.PresentationRecording.apk
+
+	am broadcast android.intent.action.ACTION_SHUTDOWN && sleep 5 && reboot -p
